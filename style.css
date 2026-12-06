@@ -214,6 +214,9 @@ dialog .actions { justify-content: flex-end; flex-wrap: wrap; }
   .sheet::before { left: 105mm; top: 5mm; bottom: 5mm; border-left: .2mm dashed #777; }
   .sheet::after { top: 148mm; left: 5mm; right: 5mm; border-top: .2mm dashed #777; }
   .slot:nth-child(n) { padding: 4.5mm 5mm; border: 0; break-inside: avoid; }
+  .slot:nth-child(odd) { padding-right: 2mm; }
+  .slot:nth-child(even) { padding-left: 2mm; }
+  .slot:nth-child(n+3) { padding-top: 2mm; }
   .card {
     --field-column-gap: 1.25mm;
     font: 8pt/1.1 Arial, sans-serif;
@@ -225,12 +228,12 @@ dialog .actions { justify-content: flex-end; flex-wrap: wrap; }
   .card-heading h3 { font-size: 10pt; }
   .block { padding: .6mm 1.6mm; }
   .pair, .full-fields, .lifetime, .alignment-details, .point-fields { row-gap: .45mm; }
-  .field, .check { gap: .8mm; min-height: 4.55mm; }
+  .field, .check { gap: .8mm; min-height: 4.75mm; }
   .full-fields, .lifetime { margin-top: .45mm; }
   .alignment, .measurement { margin-top: .7mm; padding-top: .55mm; }
   .alignment-details { grid-template-columns: 13mm minmax(0, 1fr); }
   .alignment-details .diagram { height: 9mm; }
-  .entry { min-height: 4.55mm; border-radius: .45mm; }
+  .entry { min-height: 4.75mm; border-radius: .45mm; }
   .select-entry { min-height: 3.5mm; }
   .entry :is(input, select, textarea), .select-entry::after, .check input { display: none; }
   .print-value {
@@ -243,7 +246,7 @@ dialog .actions { justify-content: flex-end; flex-wrap: wrap; }
     font-weight: 500;
   }
   .select-entry .print-value { text-align: center; }
-  textarea + .print-value { min-height: 9mm; }
+  textarea + .print-value { min-height: 9.5mm; }
   .unit { padding-right: .55mm; }
   .print-check { display: grid; place-items: center; width: 3.25mm; height: 3.25mm; border: 1px solid var(--field-border); background: #fff; }
   input:checked + .print-check::after { content: ""; width: .9mm; height: 1.7mm; border: solid #000; border-width: 0 .45mm .45mm 0; transform: translateY(-.15mm) rotate(45deg); }
