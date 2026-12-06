@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Vul vier spinnerbriefjes in en print ze op één A4.">
+<title>Spinnerbriefjes</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-inner">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <circle cx="16" cy="16" r="13"></circle><circle cx="16" cy="16" r="4"></circle>
+        <path d="M7 7l6 6m6 6 6 6m0-18-6 6m-6 6-6 6"></path>
+      </svg>
+      <h1>Spinnerbriefjes</h1>
+    </div>
+    <div class="actions">
+      <button id="clear" class="secondary" type="button">Wis alle velden</button>
+      <button id="print" class="primary" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M6 14h12v7H6zm12-2h1"></path>
+        </svg>
+        Print A4
+      </button>
+    </div>
+  </div>
+</header>
+<main class="workspace">
+  <div class="sheet-heading">
+    <div>
+      <h2>Invulblad</h2>
+      <p>Vul de briefjes in of print ze blanco. Ingevulde waarden verschijnen in lichtblauw.</p>
+    </div>
+    <p class="paper-size">A4 · 4 × A6</p>
+  </div>
+  <p class="print-note">Print op A4 op 100%. Kies bij Meer instellingen de optie Geen bij Marges en zet Kop- en voetteksten uit. Knip langs de stippellijnen.</p>
+  <p id="print-help" class="print-help" role="status" hidden>
+    Verschijnt het afdrukvenster niet? <span id="print-new-tab" hidden><a href="./" target="_blank" rel="noopener">Open Spinnerbriefjes in een nieuw tabblad</a> en probeer het daar. </span>Je kunt ook afdrukken met <kbd>Ctrl</kbd> + <kbd>P</kbd>.
+  </p>
+  <div class="sheet" id="sheet" aria-label="Vier invulbare spinnerbriefjes"></div>
+  <noscript>Schakel JavaScript in om de briefjes in te vullen en te printen.</noscript>
+</main>
+<dialog id="clear-dialog" aria-labelledby="clear-title">
+  <form method="dialog">
+    <h2 id="clear-title">Alle velden wissen?</h2>
+    <p>Hiermee maak je alle vier de briefjes leeg.</p>
+    <div class="actions">
+      <button class="secondary" value="cancel" autofocus>Annuleren</button>
+      <button class="primary" value="clear">Velden wissen</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
