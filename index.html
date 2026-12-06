@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Vul vier spinnerbriefjes in en print ze op één A4.">
 <title>Spinnerbriefjes</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -33,14 +33,25 @@
   <div class="sheet-heading">
     <div>
       <h2>Invulblad</h2>
-      <p>Vul de briefjes in of print ze blanco. Ingevulde waarden verschijnen in lichtblauw.</p>
+      <p>Vul de briefjes in of print ze blanco.</p>
     </div>
     <p class="paper-size">A4 · 4 × A6</p>
   </div>
-  <p class="print-note">Print op A4 op 100%. Kies bij Meer instellingen de optie Geen bij Marges en zet Kop- en voetteksten uit. Knip langs de stippellijnen.</p>
+  <aside class="print-note" aria-labelledby="print-note-title">
+    <h3 id="print-note-title">Printinstellingen</h3>
+    <p>Kies <strong>A4</strong> en <strong>100% schaal</strong>. Zet onder <strong>Meer instellingen</strong> de marges op <strong>Geen</strong> en schakel <strong>Kop- en voetteksten</strong> uit. Knip langs de stippellijnen.</p>
+  </aside>
   <p id="print-help" class="print-help" role="status" hidden>
     Verschijnt het afdrukvenster niet? <span id="print-new-tab" hidden><a href="./" target="_blank" rel="noopener">Open Spinnerbriefjes in een nieuw tabblad</a> en probeer het daar. </span>Je kunt ook afdrukken met <kbd>Ctrl</kbd> + <kbd>P</kbd>.
   </p>
+  <fieldset class="pen-color">
+    <legend>Penkleur</legend>
+    <div class="pen-options">
+      <label><input type="radio" name="pen-color" id="pen-blue" value="blue" checked autocomplete="off"> Lichtblauw</label>
+      <label><input type="radio" name="pen-color" id="pen-black" value="black" autocomplete="off"> Zwart</label>
+      <label><input type="radio" name="pen-color" id="pen-red" value="red" autocomplete="off"> Rood</label>
+    </div>
+  </fieldset>
   <div class="sheet" id="sheet" aria-label="Vier invulbare spinnerbriefjes"></div>
   <noscript>Schakel JavaScript in om de briefjes in te vullen en te printen.</noscript>
 </main>

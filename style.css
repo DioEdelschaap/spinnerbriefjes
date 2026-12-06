@@ -2,11 +2,16 @@
   color-scheme: light;
   --ink: #143047;
   --muted: #52677b;
-  --entry-ink: #3079b2;
+  --pen-blue: #3079b2;
+  --pen-black: #000;
+  --pen-red: #b1222d;
+  --entry-ink: var(--pen-blue);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--ink);
   background: #eaf0f5;
 }
+:root:has(#pen-black:checked) { --entry-ink: var(--pen-black); }
+:root:has(#pen-red:checked) { --entry-ink: var(--pen-red); }
 * { box-sizing: border-box; }
 body { margin: 0; }
 h1, h2, h3, p { margin: 0; }
@@ -44,7 +49,7 @@ button {
 .workspace { padding-block: 28px 32px; }
 .sheet-heading { margin-bottom: 16px; align-items: end; }
 .sheet-heading h2 { font-size: 1.5rem; letter-spacing: -.03em; margin-bottom: 4px; }
-.sheet-heading p, .print-note { color: var(--muted); font-size: .9rem; }
+.sheet-heading p { color: var(--muted); font-size: .9rem; }
 .paper-size { flex-shrink: 0; padding-bottom: 2px; font-weight: 650; }
 .sheet {
   display: grid;
@@ -162,9 +167,34 @@ textarea { display: block; resize: vertical; }
 }
 .unit { padding-right: 4px; font-size: .82em; font-weight: 600; }
 .check input { appearance: none; width: 19px; height: 19px; background: #fff; margin: 0; border: 1px solid var(--field-border); border-radius: 3px; cursor: pointer; display: grid; place-items: center; }
-.check input:checked::after { content: ""; width: 5px; height: 10px; border: solid #000; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+.check input:checked::after { content: ""; width: 5px; height: 10px; border: solid var(--entry-ink); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
 .print-value, .print-check { display: none; }
-.print-note { margin-bottom: 13px; }
+.print-note {
+  margin-bottom: 14px;
+  padding: 12px 15px;
+  border: 1px solid #e8c87d;
+  border-left: 4px solid #b87b11;
+  border-radius: 6px;
+  background: #fff5da;
+  color: #422e10;
+}
+.print-note h3 { margin-bottom: 3px; font-size: 1rem; }
+.print-note p { font-size: .9rem; line-height: 1.5; }
+.pen-color {
+  min-inline-size: 0;
+  margin: 0 0 14px;
+  padding: 6px 12px 9px;
+  border: 1px solid #aebeca;
+  border-radius: 6px;
+  background: #fff;
+}
+.pen-color legend { padding-inline: 5px; font-weight: 650; }
+.pen-options { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.pen-options label { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; cursor: pointer; }
+.pen-options input { width: 16px; height: 16px; margin: 0; }
+#pen-blue { accent-color: var(--pen-blue); }
+#pen-black { accent-color: var(--pen-black); }
+#pen-red { accent-color: var(--pen-red); }
 .print-help { margin-bottom: 12px; font-size: .9rem; }
 .print-help a { color: inherit; }
 dialog { width: min(390px, calc(100vw - 32px)); padding: 23px; border: 1px solid var(--rule); border-radius: 9px; color: var(--ink); }
@@ -174,7 +204,7 @@ dialog p { margin: 8px 0 17px; }
 dialog .actions { justify-content: flex-end; flex-wrap: wrap; }
 @media screen and (max-width: 850px) {
   .sheet { grid-template-columns: minmax(0, 1fr); max-width: 615px; margin-inline: auto; }
-  .sheet-heading, .print-note { max-width: 615px; margin-inline: auto; }
+  .sheet-heading, .print-note, .pen-color { max-width: 615px; margin-inline: auto; }
   .slot:nth-child(n) { border: 0; }
   .slot + .slot:nth-child(n) { border-top: 1px dashed #888; }
 }
@@ -194,7 +224,7 @@ dialog .actions { justify-content: flex-end; flex-wrap: wrap; }
 @media print {
   :root { background: #fff; }
   html, body { margin: 0; padding: 0; }
-  .bar, .sheet-heading, .print-note, .print-help, dialog { display: none; }
+  .bar, .sheet-heading, .print-note, .print-help, .pen-color, dialog { display: none; }
   .workspace { max-width: none; margin: 0; padding: 0; }
   .sheet {
     position: relative;
@@ -249,5 +279,5 @@ dialog .actions { justify-content: flex-end; flex-wrap: wrap; }
   textarea + .print-value { min-height: 9.5mm; }
   .unit { padding-right: .55mm; }
   .print-check { display: grid; place-items: center; width: 3.25mm; height: 3.25mm; border: 1px solid var(--field-border); background: #fff; }
-  input:checked + .print-check::after { content: ""; width: .9mm; height: 1.7mm; border: solid #000; border-width: 0 .45mm .45mm 0; transform: translateY(-.15mm) rotate(45deg); }
+  input:checked + .print-check::after { content: ""; width: .9mm; height: 1.7mm; border: solid var(--entry-ink); border-width: 0 .45mm .45mm 0; transform: translateY(-.15mm) rotate(45deg); }
 }
